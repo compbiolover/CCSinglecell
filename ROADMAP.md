@@ -90,11 +90,11 @@ bundled example data, and a working survival path.
   with penalized (elastic-net) Cox, selecting-and-shrinking the signature inside
   each fold, reporting the paired `combined − clinical` C-index gain with a
   percentile interval and win-rate.
-- Applied to TCGA-COAD/READ (n=350, 78 events, 10×5-fold): age+stage alone give
-  C≈0.69; an elastic-net over **1,800 mRNA+miRNA features adds ΔC = −0.001
-  [−0.004, +0.003]** — i.e. nothing beyond clinical. The Phase-3b biology is real
-  structure but not independent prognostic value, and the harness is how you tell
-  the difference.
+- Applied to TCGA-COAD/READ with `analysis/tcga_null.R` (n=317, 68 events,
+  10×5-fold): age+stage alone give C≈0.67; an elastic-net over **1,800
+  mRNA+miRNA features adds ΔC = −0.005 [−0.033, +0.010]**, i.e. nothing beyond
+  clinical. (An earlier run reported n=350, 78 events and ΔC = −0.001; its
+  script was not kept, so the figures here are the reproducible ones.)
 
 ### Phase 4b — Interrogating the null  *(this PR, v0.6.1)*
 Phase 4 produced an honest null (ΔC ≈ 0 for genomics over clinical). A null is

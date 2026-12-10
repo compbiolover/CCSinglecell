@@ -6,7 +6,7 @@
 #
 # Downloads open-access TCGA tables from the UCSC Xena hub (cached in
 # analysis/cache/), then writes tables to analysis/results/ and figures to
-# analysis/figures/.  Takes about 80 minutes on 4 cores; set QUICK=1 for a
+# analysis/figures/.  Takes about two and a half hours on 4 cores; set QUICK=1 for a
 # few-minute smoke run (results from a QUICK run are not meaningful).
 
 suppressPackageStartupMessages({
@@ -68,7 +68,7 @@ message(sprintf("Cohort: n = %d, %d deaths", nrow(d), sum(d$event)))
 # --- Run everything ----------------------------------------------------------
 # One elastic-net CV pass over 1,800 features takes ~40 s, so the pieces run as
 # independent forked jobs. Budgets (permutations, simulations) are set so the
-# whole script finishes in about 80 minutes on 4 cores.
+# whole script finishes in about two and a half hours on 4 cores.
 all_feats <- sets[[1L]]
 effects <- if (quick) c(0, 0.5) else c(0, 0.1, 0.2, 0.35, 0.5)
 jobs <- c(
