@@ -114,7 +114,7 @@ validate_survival <- function(data, predictors, time = "time", event = "event",
   }
   if (is.null(clinical)) {
     warning("no `clinical` baseline supplied; reporting the signature alone. ",
-            "Phase 4 is about beating a clinical-only model — pass `clinical`.")
+            "Phase 4 is about beating a clinical-only model - pass `clinical`.")
   }
 
   # Cox linear predictor: fit on `data`, score on `eval_df`.

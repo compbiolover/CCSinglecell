@@ -65,7 +65,7 @@ cv_validate_survival <- function(data, predictors, clinical, time = "time",
   }
   if (!is.data.frame(data)) stop("`data` must be a data frame")
   if (missing(clinical) || length(clinical) == 0L) {
-    stop("`clinical` is required — this function exists to test the signature ",
+    stop("`clinical` is required - this function exists to test the signature ",
          "against a clinical baseline")
   }
   need <- c(time, event, predictors, clinical, group)

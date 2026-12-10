@@ -83,7 +83,7 @@ assess_null <- function(data, predictors, clinical, time = "time",
                         n_repeats = 10L, alpha = 0.5, seed = 1L) {
   if (!is.data.frame(data)) stop("`data` must be a data frame")
   if (missing(clinical) || length(clinical) == 0L) {
-    stop("`clinical` is required — the permutation null is about the genomic ",
+    stop("`clinical` is required - the permutation null is about the genomic ",
          "*increment* over a fixed clinical baseline")
   }
   need <- c(time, event, predictors, clinical)
@@ -208,7 +208,7 @@ power_curve <- function(data, predictors, clinical, time = "time",
                         n_repeats = 5L, alpha = 0.5, seed = 1L) {
   if (!is.data.frame(data)) stop("`data` must be a data frame")
   if (missing(clinical) || length(clinical) == 0L) {
-    stop("`clinical` is required — it supplies the retained baseline signal")
+    stop("`clinical` is required - it supplies the retained baseline signal")
   }
   need <- c(time, event, predictors, clinical)
   miss <- setdiff(need, colnames(data))
@@ -339,7 +339,7 @@ learning_curve <- function(data, predictors, clinical, time = "time",
                            seed = 1L) {
   if (!is.data.frame(data)) stop("`data` must be a data frame")
   if (missing(clinical) || length(clinical) == 0L) {
-    stop("`clinical` is required — the curve compares combined vs clinical")
+    stop("`clinical` is required - the curve compares combined vs clinical")
   }
   need <- c(time, event, predictors, clinical)
   miss <- setdiff(need, colnames(data))
@@ -405,10 +405,10 @@ print.learning_curve <- function(x, ...) {
     row.names = FALSE)
   cat(sprintf("\nCombined-C slope: %+.5f per subject added\n", x$combined_slope))
   if (is.finite(x$combined_slope) && x$combined_slope > 1e-4) {
-    cat("=> combined discrimination is still rising with n: POWER-limited —\n",
+    cat("=> combined discrimination is still rising with n: POWER-limited -\n",
         "   a larger cohort could yet expose a genomic gain.\n", sep = "")
   } else {
-    cat("=> combined discrimination has plateaued: SIGNAL-limited —\n",
+    cat("=> combined discrimination has plateaued: SIGNAL-limited -\n",
         "   more of the same data will not reveal a genomic gain.\n", sep = "")
   }
   invisible(x)
