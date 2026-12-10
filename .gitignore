@@ -28,3 +28,4 @@ vignettes/*.pdf
 .Renviron
 finished_cc_singlecell.Rproj
 .DS_Store
+analysis/cache/
