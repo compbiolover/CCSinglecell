@@ -2,7 +2,6 @@
 % Please edit documentation in R/assess_null.R
 \name{assess_null}
 \alias{assess_null}
-\alias{print.null_assessment}
 \title{Is a null genomic gain distinguishable from noise? (permutation test)}
 \usage{
 assess_null(

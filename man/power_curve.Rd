@@ -2,7 +2,6 @@
 % Please edit documentation in R/assess_null.R
 \name{power_curve}
 \alias{power_curve}
-\alias{print.power_curve}
 \title{Detectable-effect (power) curve for an incremental genomic signature}
 \usage{
 power_curve(

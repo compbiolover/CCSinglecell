@@ -31,6 +31,8 @@ Suggests:
     reticulate,
     rmarkdown,
     Rmagic,
+    SingleCellExperiment,
+    SummarizedExperiment,
     survminer,
     switchde,
     testthat (>= 3.0.0)

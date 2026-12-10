@@ -4,7 +4,13 @@
 \alias{integrate_mofa}
 \title{Learn per-gene attributions with MOFA (unsupervised latent factors)}
 \usage{
-integrate_mofa(blocks, nfactors = 5, normalize = TRUE, use_basilisk = FALSE, ...)
+integrate_mofa(
+  blocks,
+  nfactors = 5,
+  normalize = TRUE,
+  use_basilisk = FALSE,
+  ...
+)
 }
 \arguments{
 \item{blocks}{A \strong{named} list of numeric matrices, one per omics layer, with

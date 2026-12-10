@@ -2,12 +2,20 @@
 % Please edit documentation in R/cv_validate_survival.R
 \name{cv_validate_survival}
 \alias{cv_validate_survival}
-\alias{print.cv_survival_validation}
 \title{Repeated cross-validated survival validation (penalized)}
 \usage{
-cv_validate_survival(data, predictors, clinical, time = "time",
-  event = "event", n_folds = 5L, n_repeats = 10L, alpha = 0.5, seed = 1L,
-  group = NULL)
+cv_validate_survival(
+  data,
+  predictors,
+  clinical,
+  time = "time",
+  event = "event",
+  n_folds = 5L,
+  n_repeats = 10L,
+  alpha = 0.5,
+  seed = 1L,
+  group = NULL
+)
 }
 \arguments{
 \item{data}{Data frame: one row per subject with \code{time}, \code{event},

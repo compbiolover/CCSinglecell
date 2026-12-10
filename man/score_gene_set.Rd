@@ -18,7 +18,8 @@ score_gene_set(
 (see \code{\link[=read_gene_list]{read_gene_list()}}).}
 
 \item{expression_matrix}{Numeric matrix with genes as rows and cells as
-columns. Must have row names (gene identifiers).}
+columns, or a \code{SummarizedExperiment} / \code{SingleCellExperiment} (see
+\code{\link[=as_expression_matrix]{as_expression_matrix()}}). Must have row names (gene identifiers).}
 
 \item{pseudotime}{Optional numeric vector of pseudotime values, one per
 cell (length \code{ncol(expression_matrix)}). Enables the \code{switchde} metric.}

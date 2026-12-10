@@ -10,7 +10,8 @@ omics_block(name, data, metric)
 \item{name}{Character label for the layer (becomes the metric's column name
 in the scored output).}
 
-\item{data}{The omics data the metric consumes (e.g. an expression matrix,
+\item{data}{The omics data the metric consumes (e.g. an expression matrix
+or \code{SummarizedExperiment},
 a miRNA interaction matrix, or a list of inputs for metrics that need
 several — such as \code{list(expression = ..., pseudotime = ...)}).}
 
