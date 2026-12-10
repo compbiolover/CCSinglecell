@@ -8,3 +8,4 @@
 ^reports$
 ^analysis$
 ^inst/legacy$
+^ROADMAP\.md$
