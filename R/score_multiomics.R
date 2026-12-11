@@ -141,7 +141,8 @@ score_rankings <- function(genes, rankings, weights = NULL, renormalize = TRUE) 
 #'
 #' @param name Character label for the layer (becomes the metric's column name
 #'   in the scored output).
-#' @param data The omics data the metric consumes (e.g. an expression matrix,
+#' @param data The omics data the metric consumes (e.g. an expression matrix
+#'   or `SummarizedExperiment`,
 #'   a miRNA interaction matrix, or a list of inputs for metrics that need
 #'   several — such as `list(expression = ..., pseudotime = ...)`).
 #' @param metric Either a built-in metric name (`"mad"`, `"mirna"`, or
@@ -169,7 +170,7 @@ omics_block <- function(name, data, metric) {
     stop("`metric` must be a function or a built-in metric name")
   }
   structure(
-    list(name = name, data = data, metric = metric),
+    list(name = name, data = as_expression_matrix(data), metric = metric),
     class = "omics_block"
   )
 }

@@ -1,0 +1,39 @@
+name: R-CMD-check
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions: read-all
+
+jobs:
+  R-CMD-check:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      R_KEEP_PKG_SOURCE: yes
+      # Heavy optional backends (MOFA2, mixOmics, monocle3, Rmagic, switchde)
+      # are not installed in CI; their tests skip.
+      _R_CHECK_FORCE_SUGGESTS_: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          dependencies: '"hard"'
+          extra-packages: >-
+            any::rcmdcheck, any::testthat, any::knitr, any::rmarkdown,
+            any::survminer, bioc::SummarizedExperiment,
+            bioc::SingleCellExperiment
+          needs: check
+      - uses: r-lib/actions/check-r-package@v2

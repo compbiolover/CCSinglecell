@@ -26,7 +26,8 @@
 #' @param genes A character vector of gene symbols, or a path to a gene file
 #'   (see [read_gene_list()]).
 #' @param expression_matrix Numeric matrix with genes as rows and cells as
-#'   columns. Must have row names (gene identifiers).
+#'   columns, or a `SummarizedExperiment` / `SingleCellExperiment` (see
+#'   [as_expression_matrix()]). Must have row names (gene identifiers).
 #' @param pseudotime Optional numeric vector of pseudotime values, one per
 #'   cell (length `ncol(expression_matrix)`). Enables the `switchde` metric.
 #' @param mirna_matrix Optional numeric matrix/data frame (genes x miRNAs) of
@@ -68,6 +69,7 @@ score_gene_set <- function(
   genes <- read_gene_list(genes)
   if (length(genes) == 0L) stop("`genes` is empty")
 
+  expression_matrix <- as_expression_matrix(expression_matrix)
   if (!is.matrix(expression_matrix) || !is.numeric(expression_matrix)) {
     stop("expression_matrix must be a numeric matrix")
   }

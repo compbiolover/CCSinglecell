@@ -6,3 +6,6 @@
 ^CITATION\.cff$
 ^research_notes$
 ^reports$
+^analysis$
+^inst/legacy$
+^ROADMAP\.md$

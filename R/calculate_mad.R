@@ -4,7 +4,8 @@
 #' absolute deviation. Higher MAD indicates more variable expression.
 #'
 #' @param expression_matrix Numeric matrix with genes as rows and cells as
-#'   columns. Must have row names (gene identifiers).
+#'   columns, or a `SummarizedExperiment` / `SingleCellExperiment` (see
+#'   [as_expression_matrix()]). Must have row names (gene identifiers).
 #' @param normalize Logical; if `TRUE` (default), scores are normalized to
 #'   sum to 1.
 #'
@@ -16,6 +17,7 @@
 #' mat <- matrix(rnorm(30), nrow = 3, dimnames = list(paste0("g", 1:3), NULL))
 #' calculate_mad(mat)
 calculate_mad <- function(expression_matrix, normalize = TRUE) {
+  expression_matrix <- as_expression_matrix(expression_matrix)
   if (!is.matrix(expression_matrix) || !is.numeric(expression_matrix)) {
     stop("expression_matrix must be a numeric matrix")
   }

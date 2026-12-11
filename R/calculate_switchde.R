@@ -31,6 +31,7 @@ calculate_switchde <- function(
     q_threshold = 0.05,
     normalize = TRUE
 ) {
+  expression_matrix <- as_expression_matrix(expression_matrix)
   if (!is.matrix(expression_matrix) || !is.numeric(expression_matrix)) {
     stop("expression_matrix must be a numeric matrix")
   }

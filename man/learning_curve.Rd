@@ -2,7 +2,6 @@
 % Please edit documentation in R/assess_null.R
 \name{learning_curve}
 \alias{learning_curve}
-\alias{print.learning_curve}
 \title{Learning curve: is a null power-limited or signal-limited?}
 \usage{
 learning_curve(

@@ -8,7 +8,8 @@ calculate_mad(expression_matrix, normalize = TRUE)
 }
 \arguments{
 \item{expression_matrix}{Numeric matrix with genes as rows and cells as
-columns. Must have row names (gene identifiers).}
+columns, or a \code{SummarizedExperiment} / \code{SingleCellExperiment} (see
+\code{\link[=as_expression_matrix]{as_expression_matrix()}}). Must have row names (gene identifiers).}
 
 \item{normalize}{Logical; if \code{TRUE} (default), scores are normalized to
 sum to 1.}

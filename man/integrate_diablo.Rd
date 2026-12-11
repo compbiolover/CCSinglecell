@@ -4,7 +4,14 @@
 \alias{integrate_diablo}
 \title{Learn per-gene attributions with DIABLO (supervised multi-block)}
 \usage{
-integrate_diablo(blocks, response, ncomp = 2, keepX = NULL, normalize = TRUE, ...)
+integrate_diablo(
+  blocks,
+  response,
+  ncomp = 2,
+  keepX = NULL,
+  normalize = TRUE,
+  ...
+)
 }
 \arguments{
 \item{blocks}{A \strong{named} list of numeric matrices, one per omics layer, with

@@ -2,12 +2,20 @@
 % Please edit documentation in R/validate_survival.R
 \name{validate_survival}
 \alias{validate_survival}
-\alias{print.survival_validation}
 \title{Rigorously validate a survival signature}
 \usage{
-validate_survival(data, predictors, time = "time", event = "event",
-  clinical = NULL, test = NULL, horizon = NULL, n_groups = 4L,
-  n_boot = 1000L, seed = 1L)
+validate_survival(
+  data,
+  predictors,
+  time = "time",
+  event = "event",
+  clinical = NULL,
+  test = NULL,
+  horizon = NULL,
+  n_groups = 4L,
+  n_boot = 1000L,
+  seed = 1L
+)
 }
 \arguments{
 \item{data}{Training data frame: one row per subject, with \code{time}, \code{event},
