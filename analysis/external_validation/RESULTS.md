@@ -89,3 +89,14 @@ Recorded in `PREREGISTRATION.md` before any outcome analysis.
    one-sided p = 0.0008, so the conclusion is the same.
 2. AC-ICAM measures 169 signature genes, not the 163 stated in the plan.
 3. A probe annotated to several genes counts for each of them.
+
+## Figures
+
+`figures.R` draws these from the result tables and the scored cohorts.
+
+![Hazard ratios per SD of the score for the primary and secondary analyses](figures/forest.png)
+
+![Overall survival by score, split at each cohort's median](figures/km.png)
+
+The median split in the Kaplan–Meier figure was not pre-registered and is
+illustrative only; the primary analysis uses the continuous score.
