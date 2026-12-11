@@ -128,4 +128,19 @@ reason, and the affected result will be marked as a deviation.
 
 ### Deviations
 
-None.
+All three were found while loading the data on 2026-12-11 and recorded here
+before any outcome analysis was run.
+
+1. **AC-ICAM transformation (section 5.1).** The deposited `rna_seq_mrna`
+   values are already on a log2 scale (range 0 to about 18), not counts as the
+   plan assumed. They are used as deposited. The plan's literal log2(x + 1) is
+   also run and reported as a check, so the choice does not depend on the
+   result.
+2. **AC-ICAM gene coverage (section 3).** The expression table contains 169 of
+   the 191 signature genes with non-zero variance (91.9% of total absolute
+   weight), not the 163 (89.5%) found by the gene-symbol lookup used to write
+   the plan. All 169 are used, as section 5.4 specifies. The genes measured in
+   both cohorts (secondary analysis 5) are therefore 165, not 160.
+3. **Probes annotated to several genes (section 5.2, clarification).** The plan
+   did not say how these are handled. Such a probe counts for each gene it is
+   annotated to, which is the rule that produced the plan's count of 181.

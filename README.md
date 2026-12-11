@@ -61,6 +61,19 @@ builds the cohort, and rewrites everything in [`analysis/results/`](https://gith
 and [`analysis/figures/`](https://github.com/compbiolover/CCSinglecell/tree/main/analysis/figures). It takes about two and a half hours
 on 4 cores; `QUICK=1 Rscript analysis/tcga_null.R` is a few-minute smoke run.
 
+## Does the published signature hold up in new cohorts? Partly.
+
+The paper's 191-gene colon model was tested with frozen weights in two
+independent cohorts, under a
+[plan committed before the analysis](https://github.com/compbiolover/CCSinglecell/blob/main/analysis/external_validation/PREREGISTRATION.md).
+Adjusted for age and stage, a higher score means worse overall survival in both:
+hazard ratio per SD 1.18 (95% CI 1.02–1.36) in GSE39582 (574 patients) and 1.35
+(1.13–1.61) in AC-ICAM (348 patients). The effect is small and does not
+measurably improve the C-index over age and stage, and the score alone reaches
+0.56 to 0.58 against the 0.75 published.
+[Full results](https://github.com/compbiolover/CCSinglecell/blob/main/analysis/external_validation/RESULTS.md);
+`Rscript analysis/external_validation/validate.R` reproduces them.
+
 ## Installation
 
 ```r
