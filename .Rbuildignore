@@ -9,3 +9,6 @@
 ^analysis$
 ^inst/legacy$
 ^ROADMAP\.md$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
