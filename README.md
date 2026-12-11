@@ -1,7 +1,7 @@
 # CcSinglecell
 
 [![R-CMD-check](https://github.com/compbiolover/CCSinglecell/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/compbiolover/CCSinglecell/actions/workflows/R-CMD-check.yaml)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://github.com/compbiolover/CCSinglecell/blob/main/LICENSE)
 
 An R package for ranking genes from single-cell RNA-seq and miRNA data, and for
 testing whether the resulting signatures predict colorectal cancer survival
@@ -12,7 +12,7 @@ better than clinical variables do. It grew out of:
 > Prediction. (2023) *Cells* 12(2):228
 
 The paper's original scripts and data are kept unchanged in
-[`inst/legacy/`](inst/legacy).
+[`inst/legacy/`](https://github.com/compbiolover/CCSinglecell/tree/main/inst/legacy).
 
 ## Does a genomic signature beat age and stage? On TCGA, no.
 
@@ -55,8 +55,8 @@ Rscript analysis/tcga_null.R
 ```
 
 The script downloads open-access TCGA tables from [UCSC Xena](https://xenabrowser.net/),
-builds the cohort, and rewrites everything in [`analysis/results/`](analysis/results)
-and [`analysis/figures/`](analysis/figures). It takes about two and a half hours
+builds the cohort, and rewrites everything in [`analysis/results/`](https://github.com/compbiolover/CCSinglecell/tree/main/analysis/results)
+and [`analysis/figures/`](https://github.com/compbiolover/CCSinglecell/tree/main/analysis/figures). It takes about two and a half hours
 on 4 cores; `QUICK=1 Rscript analysis/tcga_null.R` is a few-minute smoke run.
 
 ## Installation
