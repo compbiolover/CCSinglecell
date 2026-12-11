@@ -14,6 +14,9 @@ cancer survival better than clinical variables do. It grew out of:
 
 The paper’s original scripts and data are kept unchanged in
 [`inst/legacy/`](https://github.com/compbiolover/CCSinglecell/tree/main/inst/legacy).
+`Rscript analysis/recover_coad_model.R` regenerates the paper’s final
+TCGA-COAD model from them and checks it against the published C-index
+and gene tables.
 
 ## Does a genomic signature beat age and stage? On TCGA, no.
 
