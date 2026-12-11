@@ -11,6 +11,8 @@ Description: Uses single-cell RNA-sequencing information and miRNA targeting
     visualizations, and a 'ccscore' command-line tool make it easy to score
     an arbitrary set of genes and visualize the results.
 License: GPL (>= 3)
+URL: https://compbiolover.github.io/CCSinglecell/, https://github.com/compbiolover/CCSinglecell
+BugReports: https://github.com/compbiolover/CCSinglecell/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.1
