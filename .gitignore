@@ -29,3 +29,4 @@ vignettes/*.pdf
 finished_cc_singlecell.Rproj
 .DS_Store
 analysis/cache/
+docs/

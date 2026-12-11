@@ -30,7 +30,7 @@ C-indices are means over 10 repeats of 5-fold cross-validation, with the
 signature selected inside each training fold; brackets are the 2.5–97.5%
 range across repeats.
 
-<img src="analysis/figures/permutation.png" width="520" alt="Histogram of the C-index gain from 100 randomly re-aligned genomic blocks, with the observed gain marked inside the distribution (p = 0.94)">
+<img src="https://raw.githubusercontent.com/compbiolover/CCSinglecell/main/analysis/figures/permutation.png" width="520" alt="Histogram of the C-index gain from 100 randomly re-aligned genomic blocks, with the observed gain marked inside the distribution (p = 0.94)">
 
 Three diagnostics qualify that result:
 
