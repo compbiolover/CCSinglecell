@@ -43,6 +43,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json">
 </form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/compbiolover/CCSinglecell/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -53,12 +54,12 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="ccsinglecell">CcSinglecell<a class="anchor" aria-label="anchor" href="#ccsinglecell"></a>
 </h1></div>
-<p><a href="https://github.com/compbiolover/CCSinglecell/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/compbiolover/CCSinglecell/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a></p>
+<p><a href="https://github.com/compbiolover/CCSinglecell/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/compbiolover/CCSinglecell/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://github.com/compbiolover/CCSinglecell/blob/main/LICENSE" class="external-link"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a></p>
 <p>An R package for ranking genes from single-cell RNA-seq and miRNA data, and for testing whether the resulting signatures predict colorectal cancer survival better than clinical variables do. It grew out of:</p>
 <blockquote>
 <p>Andrew Willems, Nicholas Panchy, and Tian Hong. Using Single-Cell RNA Sequencing and MicroRNA Targeting Data to Improve Colorectal Cancer Survival Prediction. (2023) <em>Cells</em> 12(2):228</p>
 </blockquote>
-<p>The paper’s original scripts and data are kept unchanged in <a href="inst/legacy"><code>inst/legacy/</code></a>.</p>
+<p>The paper’s original scripts and data are kept unchanged in <a href="https://github.com/compbiolover/CCSinglecell/tree/main/inst/legacy" class="external-link"><code>inst/legacy/</code></a>.</p>
 <div class="section level2">
 <h2 id="does-a-genomic-signature-beat-age-and-stage-on-tcga-no">Does a genomic signature beat age and stage? On TCGA, no.<a class="anchor" aria-label="anchor" href="#does-a-genomic-signature-beat-age-and-stage-on-tcga-no"></a>
 </h2>
@@ -123,7 +124,7 @@
 <h3 id="reproduce-it">Reproduce it<a class="anchor" aria-label="anchor" href="#reproduce-it"></a>
 </h3>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="ex">Rscript</span> analysis/tcga_null.R</span></code></pre></div>
-<p>The script downloads open-access TCGA tables from <a href="https://xenabrowser.net/" class="external-link">UCSC Xena</a>, builds the cohort, and rewrites everything in <a href="analysis/results"><code>analysis/results/</code></a> and <a href="analysis/figures"><code>analysis/figures/</code></a>. It takes about two and a half hours on 4 cores; <code>QUICK=1 Rscript analysis/tcga_null.R</code> is a few-minute smoke run.</p>
+<p>The script downloads open-access TCGA tables from <a href="https://xenabrowser.net/" class="external-link">UCSC Xena</a>, builds the cohort, and rewrites everything in <a href="https://github.com/compbiolover/CCSinglecell/tree/main/analysis/results" class="external-link"><code>analysis/results/</code></a> and <a href="https://github.com/compbiolover/CCSinglecell/tree/main/analysis/figures" class="external-link"><code>analysis/figures/</code></a>. It takes about two and a half hours on 4 cores; <code>QUICK=1 Rscript analysis/tcga_null.R</code> is a few-minute smoke run.</p>
 </div>
 </div>
 <div class="section level2">
@@ -137,7 +138,7 @@
 <h2 id="quick-start">Quick start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
 </h2>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">CcSinglecell</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://compbiolover.github.io/CCSinglecell/">CcSinglecell</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">ext</span>   <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">f</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, <span class="va">f</span>, package <span class="op">=</span> <span class="st">"CcSinglecell"</span><span class="op">)</span></span>
 <span><span class="va">expr</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">as.matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu">ext</span><span class="op">(</span><span class="st">"example_expression.csv"</span><span class="op">)</span>, row.names <span class="op">=</span> <span class="fl">1</span>, check.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span></span>
@@ -206,7 +207,15 @@
 └── NAMESPACE</code></pre>
 </div>
 </div>
-  </main><aside class="col-md-3"><div class="license">
+  </main><aside class="col-md-3"><div class="links">
+<h2 data-toc-skip>Links</h2>
+<ul class="list-unstyled">
+<li><a href="https://github.com/compbiolover/CCSinglecell/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/compbiolover/CCSinglecell/issues" class="external-link">Report a bug</a></li>
+</ul>
+</div>
+
+<div class="license">
 <h2 data-toc-skip>License</h2>
 <ul class="list-unstyled">
 <li>GPL (&gt;= 3)</li>
