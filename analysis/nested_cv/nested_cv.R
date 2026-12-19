@@ -21,7 +21,8 @@ suppressPackageStartupMessages({library(glmnet); library(survival); library(para
 ds <- match.arg(commandArgs(TRUE)[1], c("coad", "read"))
 L <- "inst/legacy/Data/"
 out <- "analysis/nested_cv/results"
-dir.create(out, recursive = TRUE, showWarnings = FALSE)
+cache <- "analysis/cache/nested_cv"
+for (d in c(out, cache)) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 cores <- max(1L, detectCores())
 # N_CONFIGS and N_REPEATS shrink the run for a smoke test.
 n_configs <- as.integer(Sys.getenv("N_CONFIGS", c(coad = 40, read = 100)[[ds]]))
@@ -77,16 +78,24 @@ fit_one <- function(i, train, foldid, test = NULL) {
     test = if (is.null(test)) NA else
       cidx(y[test], predict(cv, X[test, preds[[i]], drop = FALSE], s = "lambda.min")[, 1]))
 }
-run_grid <- function(train, foldid, test = NULL)
-  do.call(rbind, mclapply(seq_len(nrow(configs)), fit_one, train = train, foldid = foldid,
+# The caller draws foldid before forking, so every configuration in a grid is
+# scored on the same inner folds.  Each grid is cached so an interrupted run resumes.
+run_grid <- function(name, train, foldid, test = NULL) {
+  f <- file.path(cache, sprintf("%s_%d_%s.rds", ds, nrow(configs), name))
+  if (file.exists(f)) return(readRDS(f))
+  force(foldid)
+  g <- do.call(rbind, mclapply(seq_len(nrow(configs)), fit_one, train = train, foldid = foldid,
     test = test, mc.cores = cores))
+  saveRDS(g, f)
+  g
+}
 
 # --- Paper-style: the best inner CV C-index on all the data --------------------
 # Legacy folds: set.seed(1), one unused draw, then cv.glmnet's own fold draw.
 set.seed(1)
 invisible(sample(1:10, size = n, replace = TRUE))
 legacy_folds <- sample(rep(seq(10), length = n))
-full <- run_grid(seq_len(n), legacy_folds)
+full <- run_grid("full", seq_len(n), legacy_folds)
 stopifnot("published configuration does not reproduce the published C-index" =
   round(full[1, "inner"], 4) == pub$c)
 message("Self-check passed: published configuration gives C = ", pub$c)
@@ -103,7 +112,8 @@ for (r in seq_len(n_repeats)) {
   of <- strat_folds(n_outer, seq_len(n))
   for (k in seq_len(n_outer)) {
     train <- which(of != k); test <- which(of == k)
-    g <- run_grid(train, sample(rep(seq(10), length = length(train))), test)
+    inner_folds <- sample(rep(seq(10), length = length(train)))
+    g <- run_grid(sprintf("r%dk%d", r, k), train, inner_folds, test)
     best <- which.max(g[, "inner"])
     outer[[length(outer) + 1L]] <- data.frame(repeat_ = r, fold = k, test_deaths = sum(y[test, 2]),
       chosen = best, chosen_inner_c = g[best, "inner"], chosen_test_c = g[best, "test"],
