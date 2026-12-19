@@ -3,7 +3,7 @@
 # cross-validation of the paper's own model-selection procedure.  Run from the
 # repository root, after `git lfs pull --include="inst/legacy/Data/*.rds"`:
 #
-#   Rscript analysis/nested_cv/nested_cv.R coad    # about an hour on 4 cores
+#   Rscript analysis/nested_cv/nested_cv.R coad    # about 2.5 hours on 4 cores; resumes if interrupted
 #   Rscript analysis/nested_cv/nested_cv.R read    # about 40 minutes
 #
 # The paper chose a miRNA setting, ranking weights and gene count by the 10-fold

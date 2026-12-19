@@ -1,0 +1,2 @@
+"dataset","patients","deaths","configs_searched","published_c","paper_style_best_c","nested_selected_inner_c","nested_test_c","nested_test_c_se","published_cfg_test_c","any_cfg_mean_test_c"
+"COAD",501,108,40,0.7514,0.751433250082449,0.694534924143619,0.618196199321915,0.0243530474656469,0.684087682109486,0.591712953030854

@@ -83,6 +83,13 @@ a C-index of 0.48 against the 0.84 published.
 [Full results](https://github.com/compbiolover/CCSinglecell/blob/main/analysis/external_validation_read/RESULTS.md);
 `Rscript analysis/external_validation_read/validate.R` reproduces them.
 
+Why the published C-indices were so high: they were the best of a large grid
+search, scored on the folds used to choose them. Re-running that selection
+inside nested cross-validation in TCGA gives a held-out C-index of 0.62 for both
+colon and rectum, against the published 0.75 and 0.84.
+[Details](https://github.com/compbiolover/CCSinglecell/blob/main/analysis/nested_cv/RESULTS.md);
+`Rscript analysis/nested_cv/nested_cv.R coad` (or `read`) reproduces them.
+
 ## Installation
 
 ```r
