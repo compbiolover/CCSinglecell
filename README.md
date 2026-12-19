@@ -62,7 +62,7 @@ builds the cohort, and rewrites everything in [`analysis/results/`](https://gith
 and [`analysis/figures/`](https://github.com/compbiolover/CCSinglecell/tree/main/analysis/figures). It takes about two and a half hours
 on 4 cores; `QUICK=1 Rscript analysis/tcga_null.R` is a few-minute smoke run.
 
-## Does the published signature hold up in new cohorts? Partly.
+## Does the published signature hold up in new cohorts? Colon partly, rectum no.
 
 The paper's 191-gene colon model was tested with frozen weights in two
 independent cohorts, under a
@@ -74,6 +74,14 @@ measurably improve the C-index over age and stage, and the score alone reaches
 0.56 to 0.58 against the 0.75 published.
 [Full results](https://github.com/compbiolover/CCSinglecell/blob/main/analysis/external_validation/RESULTS.md);
 `Rscript analysis/external_validation/validate.R` reproduces them.
+
+The paper's 52-gene rectal model does not hold up. Tested the same way in
+GSE87211 (191 rectal cancers, 27 cancer deaths) under its own
+[pre-registered plan](https://github.com/compbiolover/CCSinglecell/blob/main/analysis/external_validation_read/PREREGISTRATION.md),
+the adjusted hazard ratio per SD is 0.91 (0.61–1.37) and the score alone reaches
+a C-index of 0.48 against the 0.84 published.
+[Full results](https://github.com/compbiolover/CCSinglecell/blob/main/analysis/external_validation_read/RESULTS.md);
+`Rscript analysis/external_validation_read/validate.R` reproduces them.
 
 ## Installation
 

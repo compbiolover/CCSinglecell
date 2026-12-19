@@ -1,0 +1,2 @@
+"analysis","cohort","n","events","hr_per_sd","lower","upper","p_one_sided","p_two_sided","c_score_alone","significant"
+"primary: CSS ~ age + stage + score","GSE87211",191,27,0.912454456929695,0.60957367956996,1.36582855178102,0.671899386139015,0.65620122772197,0.480749219562955,FALSE
